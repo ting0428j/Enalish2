@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>智力測驗練習（國小高年級～國一）</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7fb;--card:#fff;--tx:#1f2430;--mu:#667;--ac:#3b6cf0;--ok:#1e9e5a;--no:#d6455d;--bd:#dde1ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161c;--card:#1e222b;--tx:#e8eaf0;--mu:#9aa;--ac:#7c9cff;--ok:#43c383;--no:#ff7088;--bd:#333948}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.tabs button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:6px 12px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin:12px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .2s}
+.info{display:flex;justify-content:space-between;color:var(--mu);font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-top:12px}
+.q{white-space:pre-line;font-size:17px;margin:0 0 12px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--tx);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 15%,transparent)}
+.ex{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:15px}
+.nav{display:flex;justify-content:space-between;margin-top:12px;gap:8px}
+.nav button,.big{border:0;background:var(--ac);color:#fff;padding:10px 18px;border-radius:10px;font:inherit;cursor:pointer}
+.nav button:disabled{opacity:.35}
+.sum{text-align:center}.sum b{font-size:40px;color:var(--ac)}
+</style></head><body><main>
+<h1>🧠 智力測驗練習</h1>
+<div class="tabs" id="tabs"></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="info"><span id="pos"></span><span id="sc"></span></div>
+<div id="box"></div>
+</main>
+<script>
+var G="大約";
+var Q=[
+["m","有連續五個正整數，相加總和為 115，最大的數為何？",["24","25","26","27"],1,"中間數 115÷5=23，五數為 21～25，最大 25。"],
+["m","雞兔同籠，共 12 隻，共有 40 隻腳，兔有幾隻？",["4","6","8","10"],2,"全是雞有 24 隻腳，多 16 隻，每隻兔多 2 隻腳，兔 8 隻。"],
+["m","蝸牛爬樹，白天上爬 4 公尺，晚上下滑 1 公尺，樹高 29 公尺，要爬幾天才到樹頂？",["7","10","12","15"],1,"每天淨爬 3 公尺；第 9 天白天爬到 28，第 10 天爬到 31，到頂。"],
+["m","哥哥的年紀是弟弟的 3 倍，哥哥 6 年前的年紀與弟弟 6 年後相同，弟弟現在幾歲？",["2","4","6","8"],2,"3x−6=x+6，x=6。"],
+["m","甲、乙、丙共有 270 元，甲是乙的 2 倍，丙是甲的 3 倍，乙有多少元？",["30","60","90","120"],0,"乙 x、甲 2x、丙 6x，9x=270，x=30。"],
+["m","某物以原價加 12.5% 賣出，賺 50 元，原價是多少元？",["300","440","400","380"],2,"50÷0.125=400。"],
+["m","將鉛線焊成體積 64 立方公尺的正立方體，共需鉛線多少公尺？",["24","48","64","96"],1,"邊長 4，12 條邊，4×12=48。"],
+["m","一件工作，甲獨做 12 天，乙 18 天，丙 24 天，三人合作要幾天？",["9","72/13","79/15","7"],1,"每天 1/12+1/18+1/24=13/72，需 72/13 天。"],
+["m","7 人一天吃米 15 公斤，4 人 7 天吃米多少公斤？",["30","40","50","60"],3,"每人每天 15/7，4×7×15/7=60。"],
+["m","單淘汰制，21 隊比賽，要經過幾場才能產生冠軍？",["18","19","20","21"],2,"每場淘汰 1 隊，淘汰 20 隊，共 20 場。"],
+["m","二位數，個位與十位和為 15，互換後新數比原數大 9，原數是？",["87","78","96","69"],1,"b−a=1 且 a+b=15，a=7、b=8。"],
+["m","銀行存款一年利息 12%，存 600 元 3 個月，利息多少元？",["18","180","618","624"],0,"600×12%÷4=18。"],
+["m","梨子 23 個平均分剩 3 個，桃子 47 個平均分剩 2 個，有多少人？",["4","5","6","7"],1,"人數整除 20 和 45 且大於 3，公因數 5。"],
+["m","小美與來福年紀和 63 歲，小美是來福的 3/4 倍，兩人差幾歲？",["7","8","9","10"],2,"來福 36、小美 27，差 9。"],
+["m","地圖比例尺 1:1,000,000，圖上 3 公分，實際走多少公里？",["0.3","3","30","300"],2,"3×1,000,000 公分 =30 公里。"],
+["m","郵寄 5 公斤內 85 元，超過每 500 公克加 5 元，共花 125 元，包裹幾公斤？",["6","9","12","19"],1,"多付 40 元＝8 個 500 公克＝4 公斤，5+4=9。"],
+["m","時鐘分針從 2 時 0 分走到 2 時 45 分，共移動多少度？",["270","480","22.5","40"],0,"45 分×6 度=270 度。"],
+["m","40 人考兩題，第一題對 10 人，第二題對 26 人，零分 6 人，兩題都對有幾人？",["0","2","4","6"],1,"至少對一題 34 人，10+26−34=2。"],
+["m","淑美與老公年齡比 5:6，淑美小 4 歲，兩人明年年齡和是多少歲？",["40","42","44","46"],3,"淑美 20、老公 24，明年 21+25=46。"],
+["m","紙厚 2 mm，每對摺一次厚度加倍，要變成 1 公尺厚，最少摺幾次？",["7","8","9","10"],2,"2×2ⁿ≥1000，2ⁿ≥500，2⁹=512。"],
+["m","小華時速 15 公里，小惠每分鐘 150 公尺，全程 5000 公尺。小華到終點時，小惠離終點多少公尺？",["1000","1500","2000","2500"],2,"小華跑 20 分鐘；小惠跑 3000 公尺，剩 2000。"],
+["m","一條繩子剪去全長的 1/6 後再對折，量得 45 公分，全長幾公尺？",["1.08","10.8","4.5","5.4"],0,"5/6 長 =90 公分，全長 108 公分 =1.08 公尺。"],
+["m","糖果每人分 3 顆剩 20 顆，每人分 5 顆不足 20 顆，小朋友有幾人？",["16","18","20","22"],2,"每人多 2 顆差 40 顆，40÷2=20。"],
+["m","蝸牛爬牆，白天上爬 2 公尺，夜晚下滑 0.5 公尺，牆高 15 公尺，第幾天爬到頂？",["8","9","10","11"],2,"第 9 天末在 13.5，第 10 天白天爬到 15.5，到頂。"],
+["m","60 人考兩題，第一題對 37 人，第二題對 25 人，都對 8 人，兩題都錯有幾人？",["6","7","8","9"],0,"至少對一題 37+25−8=54，60−54=6。"],
+["m","二位數個位與十位和為 5，對調後新數比原數小 9，原數是？",["23","32","12","21"],1,"a+b=5，a−b=1，a=3、b=2。"],
+["s","10 9 11 __ 12 7 13 6 14",["10","9","8","11"],2,"奇數項 10～14，偶數項 9、8、7、6。"],
+["s","1 3 2 __ 3 9 4 12 5",["4","7","6","8"],2,"偶數項 3、6、9、12。"],
+["s","1 5 9 13 17 __ 25 29",["21","24","19","23"],0,"每次加 4。"],
+["s","1 4 9 16 __ 36 49",["18","24","25","32"],2,"平方數。"],
+["s","__ 1 8 27 64 125 216",["4","9","11","0"],3,"立方數 0³、1³、2³……"],
+["s","0 1 3 6 __ 15 21",["9","10","12","14"],1,"差依序 1、2、3、4、5。"],
+["s","3 22 6 33 9 44 __",["10","11","12","14"],2,"奇數項 3、6、9、12。"],
+["s","1 0 3 0 5 0 7 __",["8","0","9","6"],1,"偶數位置都是 0。"],
+["s","27 64 125 216 343 __",["512","729","625","256"],0,"3³～7³，下一個 8³。"],
+["s","9 14 18 21 23 __",["24","25","26","27"],0,"差依序 5、4、3、2、1。"],
+["s","2 6 12 20 30 42 56 __",["66","72","84","91"],1,"1×2、2×3、3×4……下一個 8×9=72。"],
+["s","1 2 2 4 __ 32 256",["0","1","6","8"],3,"每個數是前兩數相乘：4×8=32，8×32=256。"],
+["l","動物園有甲、乙、丙、丁、戊、己 6 隻長頸鹿比高矮：①甲>丙、甲<丁 ②乙>甲、乙<戊 ③丙<乙 ④丁>丙、丁<乙 ⑤戊>甲、戊<己 ⑥己>乙\n\n誰最高？",["甲","乙","戊","己"],3,"排出：己>戊>乙>丁>甲>丙。"],
+["l","（同上題）誰最矮？",["丙","丁","戊","己"],0,"己>戊>乙>丁>甲>丙，丙最矮。"],
+["l","四層樓公寓住 A、B、C、D，各養貓、狗、魚、鳥其中一種：①A 養鳥 ②B 住三樓 ③C 養狗 ④二樓養魚 ⑤三樓養貓 ⑥C 住四樓\n\n下列何者正確？",["B 養魚","D 住四樓","B 養貓","以上皆非"],2,"B 住三樓，三樓養貓，所以 B 養貓。"],
+["l","（同上題）若又知 A 住一樓，從一樓到四樓的順序是？",["ADBC","ABCD","CDAB","以上皆非"],0,"C 四樓、B 三樓、A 一樓，D 二樓。"],
+["l","張飛比劉備矮，關羽比劉備高，孔明比趙雲矮，趙雲比張飛矮。五人由高到矮是？",["關羽、劉備、趙雲、張飛、孔明","劉備、張飛、關羽、趙雲、孔明","關羽、劉備、張飛、趙雲、孔明","以上皆非"],2,"關羽>劉備>張飛>趙雲>孔明。"],
+["v","＿＿之於日本，好比漢堡之於＿＿",["拉麵…義大利","披薩…美國","壽司…美國","北京烤鴨…法國"],2,"壽司是日本代表食物，漢堡是美國代表食物。"],
+["v","＿＿之於鑽石，好比公尺之於＿＿",["公斤…體重","英尺…速度","克拉…長度","公克…容積"],2,"克拉是鑽石的單位，公尺是長度的單位。"],
+["v","＿＿之於光明，好比日落之於＿＿",["日出…黑暗","太陽…烏鴉","月亮…彩霞","星星…彩虹"],0,"日出對應光明，日落對應黑暗。"],
+["v","＿＿之於水果，好比鴨子之於＿＿",["菠菜…鳥類","蘆筍…植物","香蕉…昆蟲","百香…家禽"],3,"百香果是水果，鴨子是家禽。"],
+["v","＿＿之於鐘錶，好比溫度之於＿＿",["時間…溫度計","高度…壓力","方向…時間","高度…溫度計"],0,"鐘錶測時間，溫度計測溫度。"],
+["v","＿＿之於端午節，好比月餅之於＿＿",["湯圓…春節","登高…中元節","划龍舟…重陽節","粽子…中秋節"],3,"端午吃粽子，中秋吃月餅。"],
+["v","＿＿之於耳朵，好像影像之於＿＿",["聲音…眼睛","聲音…雙手","味道…眼睛","味道…聲音"],0,"耳朵接收聲音，眼睛接收影像。"],
+["v","＿＿之於狗，好像老鼠之於＿＿",["貓…貓","狗…狗","豬…貓","狗…豬"],0,"貓的天敵是狗，老鼠的天敵是貓。"]
+];
+var U=[["all","全部"],["m","數的能力"],["s","數系"],["l","分析推理"],["v","語文推理"]];
+var cur="all",i=0,ans={},L="ABCD";
+var $=function(x){return document.getElementById(x)};
+function list(){var r=[];Q.forEach(function(q,k){if(cur=="all"||q[0]==cur)r.push(k)});return r}
+function tabs(){$("tabs").innerHTML="";U.forEach(function(u){var b=document.createElement("button");b.textContent=u[1];b.className=u[0]==cur?"on":"";b.onclick=function(){cur=u[0];i=0;render()};$("tabs").appendChild(b)})}
+function render(){
+tabs();var ks=list(),done=0,ok=0;
+ks.forEach(function(k){if(k in ans){done++;if(ans[k]==Q[k][3])ok++}});
+$("pb").style.width=done/ks.length*100+"%";
+$("sc").textContent="得分 "+ok+" / 已答 "+done;
+var box=$("box");
+if(i>=ks.length){
+box.innerHTML='<div class="card sum"><p>本單元完成！</p><b>'+ok+' / '+ks.length+'</b><p>'+(done<ks.length?"還有 "+(ks.length-done)+" 題沒作答":"答對率 "+Math.round(ok/ks.length*100)+"%")+'</p><button class="big" id="rs">重新練習</button></div>';
+$("pos").textContent="結果";
+$("rs").onclick=function(){ks.forEach(function(k){delete ans[k]});i=0;render()};
+return}
+var k=ks[i],q=Q[k],a=ans[k];
+$("pos").textContent="第 "+(i+1)+" / "+ks.length+" 題";
+var h='<div class="card"><p class="q"></p>';
+q[2].forEach(function(o,j){var c="opt";if(a!==undefined){if(j==q[3])c+=" ok";else if(j==a)c+=" no"}h+='<button class="'+c+'" data-j="'+j+'"'+(a!==undefined?" disabled":"")+'>('+L[j]+') </button>'});
+if(a!==undefined)h+='<div class="ex">'+(a==q[3]?"✅ 答對了！":"❌ 正確答案是 ("+L[q[3]]+")")+'<br><span id="exp"></span></div>';
+h+='</div><div class="nav"><button id="pv"'+(i==0?" disabled":"")+'>上一題</button><button id="nx">'+(i==ks.length-1?"看結果":"下一題")+'</button></div>';
+box.innerHTML=h;
+box.querySelector(".q").textContent=q[1];
+box.querySelectorAll(".opt").forEach(function(b){var j=+b.dataset.j;b.appendChild(document.createTextNode(q[2][j]));b.onclick=function(){ans[k]=j;render()}});
+if(a!==undefined)$("exp").textContent=q[4];
+$("pv").onclick=function(){i--;render()};$("nx").onclick=function(){i++;render()};
+}
+render();
+</script></body></html>
